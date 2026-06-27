@@ -1,0 +1,294 @@
+/* ============================================================
+   Summit React Starter — base styles
+   These give the app a clean foundation. Students add
+   component-specific styles as they build each section.
+   ============================================================ */
+
+:root {
+  --brand-blue: #1d4ed8;
+  --brand-orange: #ef6d2f;
+  --surface-light: #f4f7fb;
+  --text-dark: #13284b;
+  --text-body: #2f4367;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --radius: 12px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text-body);
+  background: var(--surface-light);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ── Navigation ─────────────────────────────────────────────── */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem var(--space-lg);
+  background: linear-gradient(135deg, #112848, #1d3761);
+  box-shadow: 0 2px 16px rgba(17, 37, 68, 0.18);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.navbar-links {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.navbar-links a {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.15s;
+}
+
+.navbar-links a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar-actions {
+  flex-shrink: 0;
+}
+
+.cart-btn {
+  position: relative;
+  background: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cart-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--brand-orange);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Page shell ─────────────────────────────────────────────── */
+
+.app-main {
+  min-height: calc(100vh - 56px);
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.page h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--text-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.page-subtitle {
+  color: var(--text-body);
+  margin-bottom: var(--space-lg);
+}
+
+/* ── Movie card grid ─────────────────────────────────────────── */
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.movie-card {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid rgba(18, 42, 76, 0.08);
+  box-shadow: 0 4px 12px rgba(17, 37, 68, 0.06);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.movie-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(17, 37, 68, 0.12);
+}
+
+.movie-card-body {
+  padding: var(--space-md);
+}
+
+.movie-card h3 {
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin-bottom: 0.35rem;
+}
+
+.movie-card-genre {
+  font-size: 0.82rem;
+  color: #6d7990;
+  margin-bottom: var(--space-sm);
+}
+
+.movie-card-price {
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+/* ── Controls ───────────────────────────────────────────────── */
+
+.movie-controls {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.movie-filter-search,
+.movie-sort-dropdown {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(18, 42, 76, 0.15);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--text-dark);
+}
+
+.movie-filter-search {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ── Cart ───────────────────────────────────────────────────── */
+
+.cart-summary {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid rgba(18, 42, 76, 0.08);
+  padding: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.cart-empty {
+  color: #6d7990;
+  text-align: center;
+  padding: var(--space-lg) 0;
+}
+
+/* ── Forms ──────────────────────────────────────────────────── */
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 540px;
+  margin-top: var(--space-md);
+}
+
+button[type="submit"] {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--brand-blue);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button[type="submit"]:disabled {
+  background: #9aa6ba;
+  cursor: not-allowed;
+}
+
+button[type="submit"]:not(:disabled):hover {
+  background: #1e40af;
+}
+
+/* ── Starter placeholder note ───────────────────────────────── */
+
+.starter-note {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border-radius: 8px;
+  background: rgba(29, 78, 216, 0.06);
+  border: 1px dashed rgba(29, 78, 216, 0.2);
+  color: var(--text-body);
+  font-size: 0.95rem;
+}
+
+/* ── API Lab ─────────────────────────────────────────────────── */
+
+.api-lab-intro {
+  margin-bottom: var(--space-lg);
+  color: var(--text-body);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .navbar-links {
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+}
