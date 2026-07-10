@@ -9,8 +9,8 @@ This is the starter repo for the Summit full-stack software engineering program'
 ## Quick Start
 
 ```bash
-git clone <this-repo-url> summit-react
-cd summit-react
+git clone <this-repo-url>
+cd summit-react-starter
 npm install
 cp .env.example .env.local
 npm run dev
@@ -24,6 +24,7 @@ Open [http://localhost:5173](http://localhost:5173) — you should see the start
 
 | File / Folder | Purpose |
 |---|---|
+| `package-lock.json` | npm lockfile used to keep installs consistent across lessons and exams |
 | `src/main.jsx` | App entry point — renders `<App />` inside `<BrowserRouter>` |
 | `src/App.jsx` | Route table — `/`, `/cart`, `/checkout`, `/account`, `/api-lab` |
 | `src/components/NavigationBar.jsx` | Header with brand, nav links, cart badge |
@@ -83,4 +84,4 @@ Tests must pass green before you submit your PR.
 | 56-68 | Advanced routing, auth flow, CI/CD | all files |
 | APIs 1-6 | API concepts (with Postman) | `src/pages/ApiLabPage.jsx` |
 | Axios 1-7 | Axios client and request patterns | `src/api/index.js`, `ApiLabPage.jsx` |
-| Server 1-7 | ASP.NET Core backend | `server/` (separate solution) |
+| Server 1-7 | ASP.NET Core backend | `server/` (created under this repo during the Server course) |
